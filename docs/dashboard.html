@@ -215,7 +215,7 @@
 
         <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Comando gerado (executar dentro de <span class="font-mono">jev-ids/</span>)</span>
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Comando gerado (executar na raiz do repositório)</span>
             <button id="btn-copy" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium cursor-pointer">Copiar comando</button>
           </div>
           <pre id="cli-preview" class="font-mono text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
@@ -223,7 +223,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
-            <div class="font-semibold">Variáveis necessárias em <span class="font-mono">jev-ids/.env</span></div>
+            <div class="font-semibold">Variáveis necessárias em <span class="font-mono">.env</span>, na raiz do repositório</div>
             <ul id="env-list" class="space-y-1 font-mono text-[var(--muted-foreground)]"></ul>
           </div>
           <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
@@ -321,8 +321,8 @@
     ];
 
     const STEPS = [
-      { id: "sync", title: "1. Instalar dependências com uv", desc: "Instala Agno (`anthropic`, `openai`, `google`, `sqlite`), `google-genai>=3.2.0` (`client.decisions.create`) e ferramentas de verificação.", cmd: "cd jev-ids && uv sync" },
-      { id: "env", title: "2. Configurar chaves no arquivo .env", desc: "Nunca leia nem exiba chaves em logs ou git. Defina em `jev-ids/.env` apenas os provedores escolhidos para detector, atacante e defensor. `QWEN_API_KEY` (TokenLab) atende o agente `qwen` e o detector `systemone`.", cmd: "GEMINI_API_KEY=... ; QWEN_API_KEY=... ; ANTHROPIC_API_KEY=... ; TYPESAFE_API_KEY=..." },
+      { id: "sync", title: "1. Instalar dependências com uv", desc: "Instala Agno (`anthropic`, `openai`, `google`, `sqlite`), `google-genai>=3.2.0` (`client.decisions.create`) e ferramentas de verificação.", cmd: "uv sync" },
+      { id: "env", title: "2. Configurar chaves no arquivo .env", desc: "Nunca leia nem exiba chaves em logs ou git. Defina no arquivo `.env`, na raiz do repositório, apenas os provedores escolhidos para detector, atacante e defensor. `QWEN_API_KEY` (TokenLab) atende o agente `qwen` e o detector `systemone`.", cmd: "GEMINI_API_KEY=... ; QWEN_API_KEY=... ; ANTHROPIC_API_KEY=... ; TYPESAFE_API_KEY=..." },
       { id: "offline", title: "3. Rodar testes e qualidade offline", desc: "Roda os testes offline do laço (regra de turno, avaliador, agentes Agno, orquestrador, detectores Gemini Decision e Clef, retomada) e do transporte do TokenLab, sem rede e sem custo. Eles usam dublês no lugar dos modelos reais: conferem o encadeamento do código, não o comportamento de um modelo de verdade.", cmd: "uv run pytest tests/test_turns.py tests/test_evaluator.py tests/test_agents.py tests/test_agent_runtime.py tests/test_adversarial.py tests/test_gemini_decision.py tests/test_systemone.py tests/test_resume.py tests/test_rate_limit.py tests/test_streamed_chat.py --no-cov" },
       { id: "run", title: "4. Executar o estudo e analisar métricas", desc: "Executa o subcomando `adversarial` no split desejado e lê `rounds.jsonl` + métricas agregadas. O atacante precisa ser `qwen`: Claude e Gemini recusam o papel. Se a execução parar, `uv run jev-ids resume results/adv_<...>` continua de onde parou.", cmd: "uv run jev-ids adversarial --dataset data/nsl-kdd/dataset.json --split internal --detector gemini_decision --attacker qwen --defender hydrogen --rounds 5 --max-attempts 3 --k 0" }
     ];
