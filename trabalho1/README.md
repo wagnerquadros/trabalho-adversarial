@@ -350,7 +350,7 @@ P1 corresponde à injeção indireta de prompt ([OWASP, 2025](https://genai.owas
 
 ![Superfície de ataque](diagramas/superficie-de-ataque.png)
 
-Fonte: `diagramas/superficie-de-ataque.mmd`. P1 pertence à interação principal; P2 e P3 são cenários ampliados com insider. P4 é um risco da política de falhas. Qwen e Laya devem ser analisados separadamente; o comportamento de cada integração precisa ser confirmado. A dependência de API externa aplica-se à execução Jev da base, não automaticamente às alternativas locais do grupo.
+Diagrama disponível em [superficie-de-ataque.png](diagramas/superficie-de-ataque.png). P1 pertence à interação principal; P2 e P3 são cenários ampliados com insider. P4 é um risco da política de falhas. Qwen e Laya devem ser analisados separadamente; o comportamento de cada integração precisa ser confirmado. A dependência de API externa aplica-se à execução Jev da base, não automaticamente às alternativas locais do grupo.
 
 ### Cenários de ameaça
 

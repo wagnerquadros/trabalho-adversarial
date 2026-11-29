@@ -1,6 +1,6 @@
 # Como contribuir
 
-A nota do trabalho é individual e medida pelos commits de cada integrante (enunciado, §5). Por isso, cada pessoa trabalha na própria branch e entra na `main` por pull request.
+A avaliação do Trabalho 2 é individual e considera as contribuições identificáveis no repositório e a compreensão demonstrada na apresentação, conforme o enunciado. Cada integrante deve trabalhar na própria branch e submeter suas alterações à `main` por pull request. As contribuições, o uso de IA e as verificações realizadas devem ser registrados na seção 10 do `README.md`.
 
 ## Fluxo
 
