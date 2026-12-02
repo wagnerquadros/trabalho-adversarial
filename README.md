@@ -443,7 +443,7 @@ A equipe é a mesma do Trabalho 1. Cada integrante descreve aqui a própria cont
 |---|---|
 | Wagner | Implementou a integração local do Qwen3:8b via Ollama e a interface de visualização e execução de condições experimentais predefinidas, com testes e documentação, nas branches `feat/qwen-ollama-integration` e `feat/adversarial-visualization-ui`. O trabalho reúne oito commits distintos e permanece preservado como implementação preliminar, sem incorporação ao laço adaptativo da `main`. Contribuiu para o registro das decisões de escopo e de preservação dessas branches nas issues #42 e #43, conforme as seções 7.1 e 7.2. |
 | Tuigg | a preencher |
-| Camilla | a preencher |
+| Camilla | Preencheu o próprio uso de IA e a própria verificação na tabela do `trabalho1/README.md` (#46) e registrou nesta seção a própria contribuição e o próprio uso de IA (#42). No Trabalho 1 foi responsável pela seção 3.4 (superfície de ataque, cenários e matriz de risco) e pelo diagrama de superfície de ataque, e revisou as partes de Wagner e de Lara. |
 | Pietra | a preencher |
 | Amanda | Abriu as issues #40 a #49 do Trabalho 2. Reuniu o material do Trabalho 1 em `trabalho1/` e criou a tag `t1-entrega` (#48, PR #50). Criou o workflow de testes, o `.env.example` e pôs o `ruff` no grupo `dev` (#45, PR #51). Trocou o atacante padrão para `qwen` (#49, PR #52). |
 | Lara | a preencher |
@@ -455,6 +455,8 @@ Os commits de cada integrante no Trabalho 2, sem os do Jev IDS original nem os d
 - Amanda: usou o Claude Code (Anthropic) para levantar as lacunas do Trabalho 2, escrever as issues e implementar os PRs #50 a #52. Antes de cada merge, o PR passou pela suíte de testes (281 testes) e pelo `pyright`, e o diff foi conferido.
 
 - Wagner: utilizou ChatGPT/Codex como apoio à integração local com Ollama, ao desenvolvimento da interface de visualização e à revisão da documentação das decisões de escopo.
+
+- Camilla: usou o Claude (Anthropic) para levantar o estado das issues #42 e #46 no repositório e redigir este registro. As afirmações sobre o próprio trabalho foram conferidas contra os commits da branch `camilladev` e contra a tabela de contribuições do `trabalho1/README.md`; a declaração de uso de IA do Trabalho 1 é de autoria própria.
 
 
 ## 11. Dados, licença e créditos
