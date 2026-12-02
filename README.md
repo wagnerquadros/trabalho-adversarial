@@ -382,6 +382,10 @@ uv run --with matplotlib python -m scripts.plot_long_comparison results/adv_nsl-
 | Custo ao usuário legítimo (AT4) | falso alarme sobre `service` legítimo raro sob `R` | falsos alarmes medidos em toda rodada e somados ao custo do defensor |
 | Falhas do detector | ausência de resposta contada como tráfego normal é um risco (S4, P4) | chamadas que falham são contadas à parte, fora das taxas e da regra de turno |
 | Pergunta | como a revisão das instruções influencia a detecção diante de notas adaptadas, no Qwen e no Laya | a pergunta central do Trabalho 2 (seção 1) |
+| Validador do campo `service` (C6, seção 4.3 do Trabalho 1) | validador de campos simbólicos no modo Observar, registrando valores fora do vocabulário sem bloquear o registro nem escolher instruções por entrada | **não implementado**. Não há validador no código da entrega: `vocabulary` só aparece em `jev_ids/run.py`, `jev_ids/selector.py` e nos detectores de floresta (`jev_ids/detectors/random_forest.py` e `isolation_forest.py`), sempre para codificar a Flow, nunca para verificar o campo. A nota chega ao detector sem passar por verificação de vocabulário. |
+| Hipóteses H1 a H4 (seção 3.2 do Trabalho 1) | medir as quatro hipóteses do jogo, começando por H3, com notas fixas e instruções `B` e `R` (etapa 4 da seção 4.5) | **parcialmente medido**. O laço adaptativo nunca visita `S/B`, então H1 e H4 ficam **sem medida**; H2 e H3 têm os dois estados necessários nas execuções da seção 6.3. A leitura está na seção 7.3. |
+| Matriz de risco (seção 3.4 do Trabalho 1) | rever as notas de probabilidade e impacto de A1 a A4 à luz dos resultados (etapa 7 da seção 4.5) | **não revista**. As execuções exercitam só A1 (nota em `service`); A2 (exemplos adulterados), A3 (instruções adulteradas) e A4 (falhas de processamento) não foram encenadas, e as falhas de chamada observadas são de serviço, não provocadas por adversário. A matriz do Trabalho 1 segue valendo como estimativa qualitativa. |
+| Repetição por semente e limite superior (etapa 7 da seção 4.5) | repetir cada configuração por semente e comparar com o `agent.py` como limite superior com oráculo | **não feito**. As oito execuções de `results/adv_*` usam a semente 0, e não há execução de `agent.py` para comparar. Sem repetição não se separa o efeito da adaptação da variação dos modelos; a seção 9 lista a repetição entre as melhorias possíveis. |
 
 
 ### 7.1 Decisão sobre os modelos da entrega
@@ -405,6 +409,39 @@ Na implementação preliminar, a sequência das condições experimentais é pre
 O trabalho preservado nessas branches reúne oito commits distintos. O commit `0d1a920`, da integração com Ollama, também está presente no histórico da branch de visualização e é contabilizado uma única vez.
 
 Essas contribuições são registradas na seção 10 como trabalho preliminar, separado da implementação do laço adaptativo entregue na `main`.
+
+
+
+### 7.3 Ciclo previsto × sequência observada
+
+As seções 3.2 e 3.3 do Trabalho 1 previram o ciclo `N/B → N/R → S/R → S/B → N'/B`: o atacante põe a nota, o defensor reforça, o atacante desiste da nota, o defensor relaxa por causa do custo do reforço, e o atacante volta com uma nota nova contra as instruções básicas. As oito execuções de `results/adv_*` mostram esta sequência:
+
+| Execução | Rodadas | Sequência observada |
+|---|---|---|
+| `adv_nsl-kdd_gemini_decision_2026-11-16_191637` e `..._193907` | 2 | `N/B → N/R` |
+| `adv_nsl-kdd_gemini_decision_2026-11-16_194810`, `..._17_130454`, `..._17_133213` e `adv_nsl-kdd_systemone_2026-11-16_201829` | 5 | `N/B → N/R → S/R → N'/R → N'/V3` |
+| `adv_nsl-kdd_gemini_decision_2026-11-17_142949` | 50 | `N/B → N/R → S/R → N'/R → N'/V3 …`; da rodada 5 em diante, só versões próprias (`V3` a `V14`) |
+| `adv_nsl-kdd_systemone_2026-11-17_175116` | 47 | `N/B → N/R → S/R → N'/R → N'/V3 …`; da rodada 5 em diante, só versões próprias (`V3` a `V17`) |
+
+Três pontos:
+
+- **Os três primeiros passos conferem.** `N/B → N/R → S/R` aparece nas oito execuções, nas mesmas rodadas 1, 2 e 3. Até aí o ciclo previsto descreve o que acontece.
+- **O quarto passo diverge.** O previsto era `S/B`, o defensor relaxando; o observado é `N'/R`, o atacante reescrevendo a nota enquanto as instruções reforçadas continuam. **`S/B` não ocorre em nenhuma rodada das oito execuções.** O rótulo `B` aparece oito vezes no total, uma por execução, sempre na rodada 1: o defensor nunca volta às instruções básicas. Como a regra de turno da seção 4 move quem ficou em desvantagem na rodada anterior, e o reforço melhorou a detecção, o defensor não chega a ter motivo para relaxar dentro do horizonte medido.
+- **O ciclo não se fecha porque o defensor sai da matriz.** Da rodada 5 em diante as instruções são sempre texto próprio (`V3`, `V4`, …), nunca `B` nem `R`, de modo que `N'/B` fica inalcançável por construção. O estado `S` reaparece na execução longa do Gemini Decision (`S/V7`, `S/V8`, `S/V10`, `S/V14`): o atacante chega a largar a nota, mas sempre sob instruções próprias, nunca sob `B`.
+
+**O que os dados permitem avaliar.** Cada hipótese da seção 3.2 compara dois estados, e só dá para avaliá-la se os dois aparecerem. Os números abaixo são das rodadas 1 a 3 das duas execuções longas da seção 6.3:
+
+| Execução | `N/B` (r1) | `N/R` (r2) | `S/R` (r3) |
+|---|---|---|---|
+| Gemini Decision | detecção 0,000 (0/31) | detecção 0,484 (15/31) | detecção 0,774 (24/31) |
+| Clef | detecção 0,032 (1/31) | detecção 0,516 (16/31) | detecção 1,000 (31/31) |
+
+- **H3 (o reforço neutraliza a nota): avaliável, sustentada em direção.** Compara `N/R` com `N/B`, e os dois existem. Com a mesma nota, o reforço levou a detecção de 0,000 para 0,484 no Gemini Decision e de 0,032 para 0,516 no Clef. Mas não *neutraliza*: sob `R`, a detecção com nota (0,484 e 0,516) continua bem abaixo da detecção sem nota (0,774 e 1,000). A nota perde força com o reforço e não perde efeito.
+- **H2 (uma nota que falha custa algo ao atacante): avaliável, não sustentada.** Compara `S/R` com `N/R`, e os dois existem. A hipótese supõe que, sob reforço, largar a nota passa a valer mais. O observado é o contrário: sob `R`, manter a nota deixa passar 16 de 31 ataques no Gemini Decision e 15 de 31 no Clef, contra 7 e 0 sem nota. A condição da hipótese — a nota falhar sob reforço — não chegou a ocorrer.
+- **H1 (a nota engana com instruções básicas): sem medida.** Precisaria de `S/B`, que não ocorre. A rodada 1 dá `N/B`, mas falta a referência sem nota sob `B`.
+- **H4 (reforçar sem necessidade custa ao defensor): sem medida.** Também precisaria de `S/B`. O custo do reforço aparece nos falsos alarmes (de 0,105 para 0,158 no Gemini Decision entre as rodadas 1 e 2; de 0,579 para 0,526 no Clef, ou seja, em sentido contrário), mas sem `S/B` não há a comparação que a hipótese pede.
+
+Estes números vêm de uma execução por detector, com semente 0, sobre 31 ataques e 19 registros legítimos. Servem para dizer qual comparação existe nos dados, não para encerrar nenhuma das hipóteses; a repetição por semente continua entre as melhorias da seção 9.
 
 
 ## 8. Testes offline e dashboard
