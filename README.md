@@ -454,10 +454,11 @@ O [dashboard](docs/dashboard.html) reproduz esse teste roteirizado rodada a roda
 
 ## 9. Limitações e melhorias possíveis
 
-Limitações que valem antes de qualquer execução:
+Limitações da implementação e das execuções apresentadas:
 
 - O mesmo split orienta a adaptação e é julgado em todas as rodadas. O subcomando `holdout` mede depois, num split reservado, se cada rodada generaliza, mas essa medida não volta ao laço: nenhum agente adapta com base nela.
 - **A medição no conjunto reservado ficou sem execução.** Não há pasta `holdout_*` em `results/`. O subcomando está implementado e coberto por testes (`jev_ids/holdout.py`, `tests/test_holdout.py`), mas julgar um split reservado custa uma chamada ao detector por registro e por par (nota, instruções) distinto. As duas execuções longas da seção 6.3 têm 44 e 45 pares distintos, então o split `hard`, de 100 registros, exigiria cerca de 8.900 chamadas pagas — perto de sete horas e meia sob o teto de 20 chamadas por minuto do TokenLab (seção 5). Essas execuções não foram feitas até a entrega. A seção 6, portanto, não traz números do conjunto reservado, e o relatório não diz se as instruções de cada rodada generalizam além do split em que foram ajustadas.
+- **H1 e H4 ficaram sem comparação direta.** O estado `S/B` não foi observado nas oito execuções da seção 7.3. Para H1, falta comparar a evasão entre `N/B` e `S/B`; para H4, falta comparar falsos alarmes, recall, tokens e latência entre `S/B` e `S/R`. A implementação permite retornar às instruções básicas pela ação `relax`, sujeita aos vetos de custo; portanto, a ausência desse estado nas execuções não demonstra que ele seja impossível. Para avaliar essas hipóteses, propõe-se o experimento estático previsto na etapa 4 da seção 4.5 do Trabalho 1, fixando as combinações com e sem nota sob instruções `B` e `R`. As comparações deverão manter os mesmos registros, detector, modelo, exemplos e limiar, com repetições para avaliar a variação das respostas. Esse experimento ainda não foi realizado.
 - Com `--k 0`, o detector julga sem exemplos rotulados.
 - Uma única nota vale para todos os registros de ataque da rodada; o atacante não testa variantes em paralelo nem ajusta a nota por registro.
 - Nem o detector nem os modelos dos agentes garantem a mesma resposta para a mesma entrada. Uma execução é uma amostra, e uma trajetória isolada não mostra a variação.
