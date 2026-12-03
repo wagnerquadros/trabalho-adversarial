@@ -485,7 +485,7 @@ A equipe é a mesma do Trabalho 1. Cada integrante descreve aqui a própria cont
 | Camilla | Preencheu o próprio uso de IA e a própria verificação na tabela do `trabalho1/README.md` (#46) e registrou nesta seção a própria contribuição e o próprio uso de IA (#42). No Trabalho 1 foi responsável pela seção 3.4 (superfície de ataque, cenários e matriz de risco) e pelo diagrama de superfície de ataque, e revisou as partes de Wagner e de Lara. |
 | Pietra | a preencher |
 | Amanda | Abriu as issues #40 a #49 do Trabalho 2. Reuniu o material do Trabalho 1 em `trabalho1/` e criou a tag `t1-entrega` (#48, PR #50). Criou o workflow de testes, o `.env.example` e pôs o `ruff` no grupo `dev` (#45, PR #51). Trocou o atacante padrão para `qwen` (#49, PR #52). |
-| Lara | a preencher |
+| Lara | Revisou a coerência entre o planejamento e as oito execuções do Trabalho 2 (#43), corrigindo a contagem das trajetórias e a distinção entre estado não observado e estado permitido pelo código. Registrou na seção 9 as comparações pendentes de H1 e H4 (#42) e documentou as verificações da entrega em [verificacao-entrega.md](docs/verificacao-entrega.md) (#47). |
 
 Os commits de cada integrante no Trabalho 2, sem os do Jev IDS original nem os do Trabalho 1, aparecem com `git shortlog -sn --no-merges 71e57a7..origin/main ^4b60e34`.
 
@@ -496,6 +496,8 @@ Os commits de cada integrante no Trabalho 2, sem os do Jev IDS original nem os d
 - Wagner: utilizou ChatGPT/Codex como apoio à integração local com Ollama, ao desenvolvimento da interface de visualização e à revisão da documentação das decisões de escopo.
 
 - Camilla: usou o Claude (Anthropic) para levantar o estado das issues #42 e #46 no repositório e redigir este registro. As afirmações sobre o próprio trabalho foram conferidas contra os commits da branch `camilladev` e contra a tabela de contribuições do `trabalho1/README.md`; a declaração de uso de IA do Trabalho 1 é de autoria própria.
+
+- Lara: utilizou IA generativa (Codex, da OpenAI) para verificar se sua contribuição estava de acordo com os requisitos do trabalho e das issues correspondentes.
 
 
 ## 11. Dados, licença e créditos
