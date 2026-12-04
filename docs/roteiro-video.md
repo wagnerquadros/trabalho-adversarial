@@ -7,9 +7,7 @@ Duração prevista: 10 a 12 minutos, 12 slides. Os slides acompanham este roteir
 ## Pendências antes de gravar
 
 - [ ] Linha de uso de IA de Tuigg no [`trabalho1/README.md`](../trabalho1/README.md) (issue #46).
-- [ ] Linhas de contribuição de Tuigg, Pietra e Lara na seção 10 do README (issue #42).
-- [ ] Parte de Lara definida (ver abaixo).
-- [ ] Decidir se o `holdout` será executado até a gravação; a fala de Pietra muda conforme a resposta.
+- [ ] Linhas de contribuição de Tuigg e Pietra na seção 10 do README (issue #42).
 - [ ] Publicar o vídeo e o PDF dos slides e pôr os dois links no início do README.
 
 ## A divisão
@@ -17,7 +15,7 @@ Duração prevista: 10 a 12 minutos, 12 slides. Os slides acompanham este roteir
 | # | Slide | Quem | Tempo | Por que essa pessoa |
 |---|---|---|---|---|
 | 1 | Abertura | Amanda | 45s | Organizou o repositório e as issues do Trabalho 2 |
-| 2 | A pergunta e o recorte | Lara | 1min | A definir — ver observação abaixo |
+| 2 | A pergunta e o recorte | Lara | 1min | Revisou a coerência entre o Trabalho 1 e as oito execuções e registrou os limites de H1 e H4 (PR #60) |
 | 3 | Os três modelos | Wagner | 1min15 | Integrou o Qwen3:8b local e a interface de visualização |
 | 4 | A rodada e a regra de turno | Camilla | 1min | Escreveu a seção 7.3, que usa a notação de estados |
 | 5 | Demonstração, cinco rodadas | Tuigg | 1min30 | Rodou as execuções e corrigiu o prompt do atacante |
@@ -28,8 +26,6 @@ Duração prevista: 10 a 12 minutos, 12 slides. Os slides acompanham este roteir
 | 10 | Coerência com o Trabalho 1 | Camilla | 1min30 | Seção 3.4 no T1 e seção 7.3 no T2 |
 | 11 | Limitações | Pietra | 1min15 | Implementou o subcomando `holdout` |
 | 12 | Fechamento | Amanda | 1min | Fecha retomando a pergunta central |
-
-**Sobre a parte de Lara.** Ela ainda não tem commit do Trabalho 2 na `main`, e a avaliação é por contribuição identificável no repositório. Uma tarefa que cabe num PR pequeno e cobre uma lacuna real: registrar na seção 9 que as hipóteses H1 e H4 são inalcançáveis pelo desenho atual do laço — o estado `S/B` não ocorre em nenhuma das oito execuções (seção 7.3), então medi-las exigiria uma execução estática com notas fixas e instruções `B` e `R`, que é a etapa 4 da seção 4.5 do Trabalho 1.
 
 ## A demonstração gravada
 
@@ -55,7 +51,7 @@ Vale dizer na gravação que nenhum número do deck foi digitado à mão: todos 
 
 **A resposta à pergunta central** (slide 8). Depois de uma mudança do defensor, a detecção da rodada seguinte sobe em média 8,3 pontos percentuais no Gemini Decision e 7,0 no Clef. Depois de uma redação nova do atacante, cai 2,6 e 3,7 pontos, descontadas as retiradas da nota. A influência é assimétrica, mas de picos: a melhor redação nova tirou 23 pontos numa única rodada no Gemini Decision e 32 no Clef. O falso alarme só se move depois de jogadas do defensor.
 
-**A coerência com o Trabalho 1** (slide 10). Os três primeiros passos do ciclo previsto (`N/B → N/R → S/R`) conferem nas oito execuções, nas mesmas rodadas. O quarto diverge: o previsto era `S/B`, o observado é `N'/R`. O estado `S/B` não ocorre em nenhuma rodada de nenhuma execução, e o rótulo `B` aparece oito vezes no total, uma por execução, sempre na rodada 1. Por isso H1 e H4 ficam sem medida.
+**A coerência com o Trabalho 1** (slide 10). As oito execuções começam com `N/B → N/R`. As seis que chegaram à rodada 3 seguem para `S/R`, e as outras duas pararam na rodada 2. Nessas seis, o quarto passo diverge, porque o previsto era `S/B` e o observado é `N'/R`. O estado `S/B` não ocorre em nenhuma rodada de nenhuma execução, e o rótulo `B` aparece oito vezes no total, uma por execução, sempre na rodada 1. Por isso H1 e H4 ficam sem medida.
 
 **As limitações** (slide 11), da seção 9: um split só orienta a adaptação e mede o resultado; uma execução por detector, com semente 0; parte da política está nos prompts; e, numa rede real, o atacante não escreve no campo que o IDS lê.
 
