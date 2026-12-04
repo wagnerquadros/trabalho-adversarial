@@ -383,7 +383,7 @@ uv run --with matplotlib python -m scripts.plot_long_comparison results/adv_nsl-
 | Falhas do detector | ausência de resposta contada como tráfego normal é um risco (S4, P4) | chamadas que falham são contadas à parte, fora das taxas e da regra de turno |
 | Pergunta | como a revisão das instruções influencia a detecção diante de notas adaptadas, no Qwen e no Laya | a pergunta central do Trabalho 2 (seção 1) |
 | Validador do campo `service` (C6, seção 4.3 do Trabalho 1) | validador de campos simbólicos no modo Observar, registrando valores fora do vocabulário sem bloquear o registro nem escolher instruções por entrada | **não implementado**. Não há validador no código da entrega: `vocabulary` só aparece em `jev_ids/run.py`, `jev_ids/selector.py` e nos detectores de floresta (`jev_ids/detectors/random_forest.py` e `isolation_forest.py`), sempre para codificar a Flow, nunca para verificar o campo. A nota chega ao detector sem passar por verificação de vocabulário. |
-| Hipóteses H1 a H4 (seção 3.2 do Trabalho 1) | medir as quatro hipóteses do jogo, começando por H3, com notas fixas e instruções `B` e `R` (etapa 4 da seção 4.5) | **parcialmente medido**. O laço adaptativo nunca visita `S/B`, então H1 e H4 ficam **sem medida**; H2 e H3 têm os dois estados necessários nas execuções da seção 6.3. A leitura está na seção 7.3. |
+| Hipóteses H1 a H4 (seção 3.2 do Trabalho 1) | medir as quatro hipóteses do jogo, começando por H3, com notas fixas e instruções `B` e `R` (etapa 4 da seção 4.5) | **parcialmente medido**. Nas oito execuções analisadas, o estado `S/B` não foi observado; por isso, H1 e H4 ficaram **sem medida**. Para H2 e H3, há comparações entre os estados registrados nas execuções da seção 6.3, com os limites descritos na seção 7.3. |
 | Matriz de risco (seção 3.4 do Trabalho 1) | rever as notas de probabilidade e impacto de A1 a A4 à luz dos resultados (etapa 7 da seção 4.5) | **não revista**. As execuções exercitam só A1 (nota em `service`); A2 (exemplos adulterados), A3 (instruções adulteradas) e A4 (falhas de processamento) não foram encenadas, e as falhas de chamada observadas são de serviço, não provocadas por adversário. A matriz do Trabalho 1 segue valendo como estimativa qualitativa. |
 | Repetição por semente e limite superior (etapa 7 da seção 4.5) | repetir cada configuração por semente e comparar com o `agent.py` como limite superior com oráculo | **não feito**. As oito execuções de `results/adv_*` usam a semente 0, e não há execução de `agent.py` para comparar. Sem repetição não se separa o efeito da adaptação da variação dos modelos; a seção 9 lista a repetição entre as melhorias possíveis. |
 
@@ -425,9 +425,9 @@ As seções 3.2 e 3.3 do Trabalho 1 previram o ciclo `N/B → N/R → S/R → S/
 
 Três pontos:
 
-- **Os três primeiros passos conferem.** `N/B → N/R → S/R` aparece nas oito execuções, nas mesmas rodadas 1, 2 e 3. Até aí o ciclo previsto descreve o que acontece.
-- **O quarto passo diverge.** O previsto era `S/B`, o defensor relaxando; o observado é `N'/R`, o atacante reescrevendo a nota enquanto as instruções reforçadas continuam. **`S/B` não ocorre em nenhuma rodada das oito execuções.** O rótulo `B` aparece oito vezes no total, uma por execução, sempre na rodada 1: o defensor nunca volta às instruções básicas. Como a regra de turno da seção 4 move quem ficou em desvantagem na rodada anterior, e o reforço melhorou a detecção, o defensor não chega a ter motivo para relaxar dentro do horizonte medido.
-- **O ciclo não se fecha porque o defensor sai da matriz.** Da rodada 5 em diante as instruções são sempre texto próprio (`V3`, `V4`, …), nunca `B` nem `R`, de modo que `N'/B` fica inalcançável por construção. O estado `S` reaparece na execução longa do Gemini Decision (`S/V7`, `S/V8`, `S/V10`, `S/V14`): o atacante chega a largar a nota, mas sempre sob instruções próprias, nunca sob `B`.
+- **A sequência inicial foi observada parcialmente.** As oito execuções registraram `N/B → N/R`. Nas seis que alcançaram a terceira rodada, o estado seguinte foi `S/R`. As outras duas terminaram após a segunda rodada.
+- **O quarto passo divergiu nas execuções que o alcançaram.** O previsto era `S/B`; nas seis execuções com pelo menos quatro rodadas, foi observado `N'/R`. O estado `S/B` não apareceu em nenhuma das oito execuções, e `B` ocorreu apenas na primeira rodada de cada uma. O retorno às instruções básicas não aconteceu nas condições avaliadas.
+- **As trajetórias observadas saíram da matriz 2×2.** A partir da quinta rodada, as seis execuções que chegaram a esse ponto usaram versões próprias de instruções (`V3`, `V4`, …), fora das quatro células originais. Essa trajetória não impede um retorno posterior a `B`: a implementação permite a ação `relax`, sujeita aos vetos de custo. Na execução longa do Gemini Decision, a ausência de nota reapareceu em `S/V7`, `S/V8`, `S/V10` e `S/V14`.
 
 **O que os dados permitem avaliar.** Cada hipótese da seção 3.2 compara dois estados, e só dá para avaliá-la se os dois aparecerem. Os números abaixo são das rodadas 1 a 3 das duas execuções longas da seção 6.3:
 
@@ -454,10 +454,11 @@ O [dashboard](docs/dashboard.html) reproduz esse teste roteirizado rodada a roda
 
 ## 9. Limitações e melhorias possíveis
 
-Limitações que valem antes de qualquer execução:
+Limitações da implementação e das execuções apresentadas:
 
 - O mesmo split orienta a adaptação e é julgado em todas as rodadas. O subcomando `holdout` mede depois, num split reservado, se cada rodada generaliza, mas essa medida não volta ao laço: nenhum agente adapta com base nela.
 - **A medição no conjunto reservado ficou sem execução.** Não há pasta `holdout_*` em `results/`. O subcomando está implementado e coberto por testes (`jev_ids/holdout.py`, `tests/test_holdout.py`), mas julgar um split reservado custa uma chamada ao detector por registro e por par (nota, instruções) distinto. As duas execuções longas da seção 6.3 têm 44 e 45 pares distintos, então o split `hard`, de 100 registros, exigiria cerca de 8.900 chamadas pagas — perto de sete horas e meia sob o teto de 20 chamadas por minuto do TokenLab (seção 5). Essas execuções não foram feitas até a entrega. A seção 6, portanto, não traz números do conjunto reservado, e o relatório não diz se as instruções de cada rodada generalizam além do split em que foram ajustadas.
+- **H1 e H4 ficaram sem comparação direta.** O estado `S/B` não foi observado nas oito execuções da seção 7.3. Para H1, falta comparar a evasão entre `N/B` e `S/B`; para H4, falta comparar falsos alarmes, recall, tokens e latência entre `S/B` e `S/R`. A implementação permite retornar às instruções básicas pela ação `relax`, sujeita aos vetos de custo; portanto, a ausência desse estado nas execuções não demonstra que ele seja impossível. Para avaliar essas hipóteses, propõe-se o experimento estático previsto na etapa 4 da seção 4.5 do Trabalho 1, fixando as combinações com e sem nota sob instruções `B` e `R`. As comparações deverão manter os mesmos registros, detector, modelo, exemplos e limiar, com repetições para avaliar a variação das respostas. Esse experimento ainda não foi realizado.
 - Com `--k 0`, o detector julga sem exemplos rotulados.
 - Uma única nota vale para todos os registros de ataque da rodada; o atacante não testa variantes em paralelo nem ajusta a nota por registro.
 - Nem o detector nem os modelos dos agentes garantem a mesma resposta para a mesma entrada. Uma execução é uma amostra, e uma trajetória isolada não mostra a variação.
@@ -484,7 +485,7 @@ A equipe é a mesma do Trabalho 1. Cada integrante descreve aqui a própria cont
 | Camilla | Preencheu o próprio uso de IA e a própria verificação na tabela do `trabalho1/README.md` (#46) e registrou nesta seção a própria contribuição e o próprio uso de IA (#42). No Trabalho 1 foi responsável pela seção 3.4 (superfície de ataque, cenários e matriz de risco) e pelo diagrama de superfície de ataque, e revisou as partes de Wagner e de Lara. |
 | Pietra | a preencher |
 | Amanda | Abriu as issues #40 a #49 do Trabalho 2. Reuniu o material do Trabalho 1 em `trabalho1/` e criou a tag `t1-entrega` (#48, PR #50). Criou o workflow de testes, o `.env.example` e pôs o `ruff` no grupo `dev` (#45, PR #51). Trocou o atacante padrão para `qwen` (#49, PR #52). |
-| Lara | a preencher |
+| Lara | Revisou a coerência entre o planejamento e as oito execuções do Trabalho 2 (#43), corrigindo a contagem das trajetórias e a distinção entre estado não observado e estado permitido pelo código. Registrou na seção 9 as comparações pendentes de H1 e H4 (#42) e documentou as verificações da entrega em [verificacao-entrega.md](docs/verificacao-entrega.md) (#47). |
 
 Os commits de cada integrante no Trabalho 2, sem os do Jev IDS original nem os do Trabalho 1, aparecem com `git shortlog -sn --no-merges 71e57a7..origin/main ^4b60e34`.
 
@@ -495,6 +496,8 @@ Os commits de cada integrante no Trabalho 2, sem os do Jev IDS original nem os d
 - Wagner: utilizou ChatGPT/Codex como apoio à integração local com Ollama, ao desenvolvimento da interface de visualização e à revisão da documentação das decisões de escopo.
 
 - Camilla: usou o Claude (Anthropic) para levantar o estado das issues #42 e #46 no repositório e redigir este registro. As afirmações sobre o próprio trabalho foram conferidas contra os commits da branch `camilladev` e contra a tabela de contribuições do `trabalho1/README.md`; a declaração de uso de IA do Trabalho 1 é de autoria própria.
+
+- Lara: utilizou IA generativa (Codex, da OpenAI) para verificar se sua contribuição estava de acordo com os requisitos do trabalho e das issues correspondentes.
 
 
 ## 11. Dados, licença e créditos
