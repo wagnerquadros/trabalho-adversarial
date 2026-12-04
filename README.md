@@ -536,6 +536,7 @@ Os commits de cada integrante no Trabalho 2, sem os do Jev IDS original nem os d
 - Lara: utilizou IA generativa (Codex, da OpenAI) para verificar se sua contribuição estava de acordo com os requisitos do trabalho e das issues correspondentes.
 
 - Tuigg: usou IA generativa como apoio na implementação e na documentação.
+- Pietra: usou IA generativa como apoio na implementação do subcomando `holdout` e na documentação.
 
 ## 11. Dados, licença e créditos
 
