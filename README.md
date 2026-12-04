@@ -17,7 +17,7 @@ flowchart LR
 
 ## O resultado em uma figura
 
-![O laço rodada a rodada: taxa de detecção e de falso alarme nas cinco rodadas, com o lado que adaptou após cada rodada](results/comparison/laco_rodada_a_rodada.png)
+![Taxa de detecção e de falso alarme nas cinco rodadas, com o lado que adaptou após cada rodada no laço](results/comparison/laco_rodada_a_rodada.png)
 
 Nesta execução (detector Gemini Decision, 5 rodadas), a nota inicial derrubou a detecção a zero. O defensor reforçou as instruções, e a detecção subiu. O atacante reagiu retirando e depois reescrevendo a nota, e a detecção caiu de novo na rodada 4, até a revisão seguinte do defensor. Nas execuções longas, de até 50 rodadas (seção 6.3):
 
@@ -42,7 +42,7 @@ Os detalhes de cada contribuição e o uso de IA estão na [seção 10](#10-equi
 
 | Caminho | O que tem |
 |---|---|
-| `jev_ids/` | código do Trabalho 2: orquestrador, agentes, regra de turno e detectores |
+| `jev_ids/` | código do Trabalho 2 (orquestrador, agentes, regra de turno e detectores) |
 | `results/adv_*/` | as execuções reais do laço, uma pasta por execução |
 | `results/comparison/` | gráficos e tabelas que comparam as execuções |
 | `tests/` | testes offline, que rodam sem rede e sem chaves |
