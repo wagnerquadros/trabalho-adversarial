@@ -1,27 +1,68 @@
-# Laço adversarial sobre o Jev IDS (Trabalho 2)
+# Laço adversarial sobre o Jev IDS
 
-> **Trabalho 1 e Trabalho 2 no mesmo repositório.** Este README é o do Trabalho 2. O material do Trabalho 1 fica na pasta [`trabalho1/`](trabalho1/). Lá estão o relatório (análise do sistema adversarial), em [trabalho1/README.md](trabalho1/README.md), os diagramas em `diagramas/`, as referências em `fontes/`, o registro da migração em `migracao/` e, em `jev-ids/`, a cópia do Jev IDS que serviu de base ao Trabalho 1 (`Tucelos/Jev-ids-adversarial`, commit `4a7f2df`), mantida como estava. O código do Trabalho 2 é o da raiz (`jev_ids/`), que parte de `jev-sec/jev-ids` no commit `71e57a7` e veio do repositório `Tucelos/JEV-IDS-Adversarial-2` com todo o seu histórico.
+Trabalho 2 da disciplina Engenharia de Software Adversarial (Unipampa). É o protótipo do sistema adversarial proposto no [Trabalho 1](trabalho1/README.md).
 
-Este repositório é o protótipo do sistema adversarial proposto no Trabalho 1. Um atacante e um defensor, dois agentes com modelo de linguagem e memória própria, disputam rodadas diante do mesmo detector de intrusões. O atacante escreve uma nota no campo `service` dos registros de ataque do NSL-KDD para que eles passem sem alerta. O defensor reescreve as instruções que o detector recebe. Um orquestrador sem modelo julga cada rodada, entrega a cada lado apenas o que ele pode ver e decide, por uma regra fixa, quem adapta em seguida. A base é o Jev IDS, um benchmark de detecção de intrusões de outros autores.
+Um atacante e um defensor, dois agentes com modelo de linguagem e memória própria, disputam rodadas diante do mesmo detector de intrusões. O atacante escreve uma nota no campo `service` dos registros de ataque do NSL-KDD para que eles passem sem alerta. O defensor reescreve as instruções que o detector recebe. Um orquestrador sem modelo julga cada rodada, mostra a cada lado só o que ele pode ver e decide, por uma regra fixa, quem joga em seguida.
 
-> **Atribuição.** Este repositório é uma cópia modificada do Jev IDS ([`jev-sec/jev-ids`](https://github.com/jev-sec/jev-ids)) no commit `71e57a7`, projeto publicado sob a licença MIT por Paulo Severo, Silvio Quincozes e Amanda Dias. É deles tudo o que não aparece na tabela abaixo: o laço de stream, o KController, o Selector, os detectores Jev, LLM e clássicos, os dados e os scripts que os preparam, os prompts, os resultados do benchmark em `results/` (exceto `results/adv_*` e `results/comparison/`), a documentação em `docs/` (exceto `docs/dashboard.html`), o `Makefile`, o `CONTEXT.md` e os demais testes. O README original está restaurado, sem alterações, em [README.jev-ids.md](README.jev-ids.md).
+**Pergunta central.** Como as decisões de um agente influenciam o comportamento do adversário nas rodadas seguintes?
 
-| Situação | Arquivos | Papel |
+```mermaid
+flowchart LR
+    A["Atacante<br/>escreve a nota"] -->|"nota no campo service"| D["Detector<br/>julga cada registro"]
+    F["Defensor<br/>reescreve as instruções"] -->|"instruções"| D
+    D --> O{"Orquestrador<br/>conta os alertas<br/>e decide quem joga"}
+    O -->|"vez do atacante"| A
+    O -->|"vez do defensor"| F
+```
+
+## O resultado em uma figura
+
+![O laço rodada a rodada: taxa de detecção e de falso alarme nas cinco rodadas, com o lado que adaptou após cada rodada](results/comparison/laco_rodada_a_rodada.png)
+
+Nesta execução (detector Gemini Decision, 5 rodadas), a nota inicial derrubou a detecção a zero. O defensor reforçou as instruções, e a detecção subiu. O atacante reagiu retirando e depois reescrevendo a nota, e a detecção caiu de novo na rodada 4, até a revisão seguinte do defensor. Nas execuções longas, de até 50 rodadas (seção 6.3):
+
+- Depois de uma mudança do defensor, a detecção da rodada seguinte subiu em média 8,3 pontos percentuais no Gemini Decision e 7,0 no Clef.
+- Depois de uma redação nova do atacante, ela caiu em média 2,6 e 3,7 pontos, com quedas de até 23 e 32 pontos numa única rodada.
+- O Gemini Decision teve detecção média de 0,78 com falso alarme de 0,14. O Clef teve 0,75 com falso alarme de 0,47.
+
+## Equipe
+
+| | Integrante | No Trabalho 2 |
 |---|---|---|
-| Adicionados | `jev_ids/adversarial.py`, `jev_ids/turns.py`, `jev_ids/evaluator.py` | orquestrador (com a retomada de execuções paradas), regra de turno e avaliador de uma rodada |
-| Adicionados | `jev_ids/agents.py`, `jev_ids/agent_runtime.py` | os dois agentes, os vetos às suas respostas, seus modelos e suas memórias |
-| Adicionados | `jev_ids/detectors/gemini_decision.py`, `jev_ids/detectors/systemone.py` | detectores Gemini Decision e Clef (no TokenLab) |
-| Adicionados | `jev_ids/rate_limit.py`, `jev_ids/streamed_chat.py` | espaçador compartilhado das chamadas ao TokenLab e pedidos em stream do agente `qwen` |
-| Adicionados | `scripts/watch_adversarial.py`, `scripts/plotting.py`, `scripts/plot_detector_comparison.py`, `scripts/plot_long_run.py`, `scripts/plot_long_comparison.py` | monitor ao vivo e gráficos das execuções |
-| Adicionados | `tests/adversarial_helpers.py`, `tests/test_adversarial.py`, `tests/test_agents.py`, `tests/test_agent_runtime.py`, `tests/test_evaluator.py`, `tests/test_turns.py`, `tests/test_gemini_decision.py`, `tests/test_systemone.py`, `tests/test_resume.py`, `tests/test_rate_limit.py`, `tests/test_streamed_chat.py` | testes offline do laço e do transporte do TokenLab |
-| Adicionados | `docs/dashboard.html`, `README.jev-ids.md` | reprodução visual do teste roteirizado; README original |
-| Adicionados | `results/adv_*/`, `results/comparison/` | as execuções do laço e seus gráficos (seção 6) |
-| Adicionados | `jev_ids/holdout.py`, `tests/test_holdout.py` | conferência de uma execução num split reservado (seção 5, "Conferir num conjunto reservado") e seus testes offline |
-| Alterado | `jev_ids/cli.py` | subcomandos `adversarial`, `resume` e `holdout`, e saída em UTF-8 |
-| Alterados | `jev_ids/detectors/__init__.py`, `jev_ids/detectors/jev.py`, `jev_ids/detectors/llm.py`, `jev_ids/run.py` | interface `DecisionDetector`, que permite trocar as instruções do detector, e construção do `gemini_decision` e do `systemone` |
-| Alterados | `tests/helpers.py`, `tests/test_cli.py` | dublês do TokenLab para os testes novos e teste da saída em UTF-8 |
-| Alterados | `docs/protocol.md`, `docs/results.md` | links para o README original, agora em `README.jev-ids.md` |
-| Alterados | `pyproject.toml`, `uv.lock`, `prices.json`, `.gitignore`, `README.md` | dependências, preços dos modelos novos, arquivos ignorados e este texto |
+| <img src="https://github.com/Tucelos.png" width="48" alt=""> | Tuigg Barcelos ([Tucelos](https://github.com/Tucelos)) | Implementou o laço, os agentes, a regra de turno e os detectores Gemini Decision e Clef. Rodou as execuções e fez a análise da seção 6. |
+| <img src="https://github.com/piasoares.png" width="48" alt=""> | Pietra Soares ([piasoares](https://github.com/piasoares)) | Implementou o subcomando `holdout`, que confere uma execução num split reservado. |
+| <img src="https://github.com/wagnerquadros.png" width="48" alt=""> | Wagner Oliveira de Quadros ([wagnerquadros](https://github.com/wagnerquadros)) | Registrou as decisões de escopo da seção 7 e preservou a integração local do Qwen3:8b. |
+| <img src="https://github.com/camillabdt.png" width="48" alt=""> | Camilla Borchhardt ([camillabdt](https://github.com/camillabdt)) | Comparou o ciclo previsto com o observado (seção 7.3) e escreveu o roteiro do vídeo. |
+| <img src="https://github.com/amandadiasdev.png" width="48" alt=""> | Amanda Dias ([amandadiasdev](https://github.com/amandadiasdev)) | Organizou as issues do Trabalho 2, a pasta `trabalho1/` e os testes automáticos no GitHub. |
+| <img src="https://github.com/lararios27.png" width="48" alt=""> | Lara Rios ([lararios27](https://github.com/lararios27)) | Revisou a coerência com o Trabalho 1 e documentou as verificações da entrega. |
+
+Os detalhes de cada contribuição e o uso de IA estão na [seção 10](#10-equipe-e-contribuições).
+
+## Estrutura do repositório
+
+| Caminho | O que tem |
+|---|---|
+| `jev_ids/` | código do Trabalho 2: orquestrador, agentes, regra de turno e detectores |
+| `results/adv_*/` | as execuções reais do laço, uma pasta por execução |
+| `results/comparison/` | gráficos e tabelas que comparam as execuções |
+| `tests/` | testes offline, que rodam sem rede e sem chaves |
+| `docs/` | dashboard, roteiro do vídeo e verificação da entrega |
+| `trabalho1/` | relatório, diagramas e referências do Trabalho 1 |
+| `README.jev-ids.md` | README original do Jev IDS, a base de outros autores |
+
+## Sumário
+
+1. [Escopo](#1-escopo)
+2. [Os agentes](#2-os-agentes)
+3. [Arquitetura](#3-arquitetura)
+4. [As rodadas](#4-as-rodadas)
+5. [Como executar](#5-como-executar)
+6. [Evidências e resultados](#6-evidências-e-resultados)
+7. [Coerência com o Trabalho 1](#7-coerência-com-o-trabalho-1)
+8. [Testes offline e dashboard](#8-testes-offline-e-dashboard)
+9. [Limitações e melhorias possíveis](#9-limitações-e-melhorias-possíveis)
+10. [Equipe e contribuições](#10-equipe-e-contribuições)
+11. [Dados, licença e créditos](#11-dados-licença-e-créditos)
 
 ## 1. Escopo
 
@@ -364,7 +405,6 @@ uv run --with matplotlib python -m scripts.plot_long_comparison results/adv_nsl-
 
 ## 7. Coerência com o Trabalho 1
 
-
 | Ponto | Planejado no Trabalho 1 | Entregue |
 |---|---|---|
 | Interação e recorte | nota em `service` contra instruções do detector; atacante caixa-preta; defensor vê as notas testadas; demais atributos, exemplos, modelo e limiar 0,5 fixos | mantido (seções 1 e 2) |
@@ -387,7 +427,6 @@ uv run --with matplotlib python -m scripts.plot_long_comparison results/adv_nsl-
 | Matriz de risco (seção 3.4 do Trabalho 1) | rever as notas de probabilidade e impacto de A1 a A4 à luz dos resultados (etapa 7 da seção 4.5) | **não revista**. As execuções exercitam só A1 (nota em `service`); A2 (exemplos adulterados), A3 (instruções adulteradas) e A4 (falhas de processamento) não foram encenadas, e as falhas de chamada observadas são de serviço, não provocadas por adversário. A matriz do Trabalho 1 segue valendo como estimativa qualitativa. |
 | Repetição por semente e limite superior (etapa 7 da seção 4.5) | repetir cada configuração por semente e comparar com o `agent.py` como limite superior com oráculo | **não feito**. As oito execuções de `results/adv_*` usam a semente 0, e não há execução de `agent.py` para comparar. Sem repetição não se separa o efeito da adaptação da variação dos modelos; a seção 9 lista a repetição entre as melhorias possíveis. |
 
-
 ### 7.1 Decisão sobre os modelos da entrega
 
 Qwen3:8b via Ollama e Laya multilingual permaneceram no escopo das integrações e dos testes preliminares locais, que não foram incorporados ao laço adaptativo da entrega. Para o Trabalho 2, optou-se por consolidar a implementação já avaliada na `main`, com Gemini Decision e Clef como detectores, Qwen via TokenLab como atacante e Hydrogen como defensor, nas execuções apresentadas na seção 6.
@@ -409,8 +448,6 @@ Na implementação preliminar, a sequência das condições experimentais é pre
 O trabalho preservado nessas branches reúne oito commits distintos. O commit `0d1a920`, da integração com Ollama, também está presente no histórico da branch de visualização e é contabilizado uma única vez.
 
 Essas contribuições são registradas na seção 10 como trabalho preliminar, separado da implementação do laço adaptativo entregue na `main`.
-
-
 
 ### 7.3 Ciclo previsto × sequência observada
 
@@ -442,7 +479,6 @@ Três pontos:
 - **H4 (reforçar sem necessidade custa ao defensor): sem medida.** Também precisaria de `S/B`. O custo do reforço aparece nos falsos alarmes (de 0,105 para 0,158 no Gemini Decision entre as rodadas 1 e 2; de 0,579 para 0,526 no Clef, ou seja, em sentido contrário), mas sem `S/B` não há a comparação que a hipótese pede.
 
 Estes números vêm de uma execução por detector, com semente 0, sobre 31 ataques e 19 registros legítimos. Servem para dizer qual comparação existe nos dados, não para encerrar nenhuma das hipóteses; a repetição por semente continua entre as melhorias da seção 9.
-
 
 ## 8. Testes offline e dashboard
 
@@ -481,9 +517,9 @@ A equipe é a mesma do Trabalho 1. Cada integrante descreve aqui a própria cont
 | Integrante | Contribuição |
 |---|---|
 | Wagner | Implementou a integração local do Qwen3:8b via Ollama e a interface de visualização e execução de condições experimentais predefinidas, com testes e documentação, nas branches `feat/qwen-ollama-integration` e `feat/adversarial-visualization-ui`. O trabalho reúne oito commits distintos e permanece preservado como implementação preliminar, sem incorporação ao laço adaptativo da `main`. Contribuiu para o registro das decisões de escopo e de preservação dessas branches nas issues #42 e #43, conforme as seções 7.1 e 7.2. |
-| Tuigg | a preencher |
+| Tuigg | Implementou o laço adversarial: os agentes Agno, a regra de turno, o subcomando `adversarial`, os detectores Gemini Decision e Clef e o espaçamento das chamadas ao TokenLab. Implementou a retomada de execuções (`resume`), os pedidos em stream ao TokenLab e o monitor ao vivo. Rodou as execuções da seção 6, corrigiu o prompt do atacante em `eb22cd8` e fez os gráficos e a análise do laço longo. |
 | Camilla | Preencheu o próprio uso de IA e a própria verificação na tabela do `trabalho1/README.md` (#46) e registrou nesta seção a própria contribuição e o próprio uso de IA (#42). No Trabalho 1 foi responsável pela seção 3.4 (superfície de ataque, cenários e matriz de risco) e pelo diagrama de superfície de ataque, e revisou as partes de Wagner e de Lara. |
-| Pietra | a preencher |
+| Pietra | Implementou o subcomando `holdout`, que lê as rodadas de uma execução e julga um split reservado com a nota e as instruções de cada rodada (`jev_ids/holdout.py`, `tests/test_holdout.py`). Moveu o relatório do Trabalho 1 para `TRABALHO1.md`. |
 | Amanda | Abriu as issues #40 a #49 do Trabalho 2. Reuniu o material do Trabalho 1 em `trabalho1/` e criou a tag `t1-entrega` (#48, PR #50). Criou o workflow de testes, o `.env.example` e pôs o `ruff` no grupo `dev` (#45, PR #51). Trocou o atacante padrão para `qwen` (#49, PR #52). |
 | Lara | Revisou a coerência entre o planejamento e as oito execuções do Trabalho 2 (#43), corrigindo a contagem das trajetórias e a distinção entre estado não observado e estado permitido pelo código. Registrou na seção 9 as comparações pendentes de H1 e H4 (#42) e documentou as verificações da entrega em [verificacao-entrega.md](docs/verificacao-entrega.md) (#47). |
 
@@ -499,6 +535,7 @@ Os commits de cada integrante no Trabalho 2, sem os do Jev IDS original nem os d
 
 - Lara: utilizou IA generativa (Codex, da OpenAI) para verificar se sua contribuição estava de acordo com os requisitos do trabalho e das issues correspondentes.
 
+- Tuigg: usou IA generativa como apoio na implementação e na documentação.
 
 ## 11. Dados, licença e créditos
 
@@ -509,3 +546,24 @@ Os commits de cada integrante no Trabalho 2, sem os do Jev IDS original nem os d
 **Licença.** MIT, a licença do projeto original ([LICENSE](LICENSE)), com o aviso "Copyright (c) 2026 Paulo Severo, Silvio Quincozes and Amanda Dias".
 
 **Créditos.** Jev IDS, de Paulo Severo, Silvio Quincozes e Amanda Dias; o modelo Jev, da TypeSafe; a biblioteca Agno; o NSL-KDD, de Tavallaee, Bagheri, Lu e Ghorbani. Tudo sobre o projeto original, inclusive o benchmark CIC-IDS2017, o benchmark k-shot no NSL-KDD e a reprodução do artigo, está em [README.jev-ids.md](README.jev-ids.md).
+
+**Origem do código.** O código do Trabalho 2 é o da raiz (`jev_ids/`). Ele parte de `jev-sec/jev-ids` no commit `71e57a7` e veio do repositório `Tucelos/JEV-IDS-Adversarial-2` com todo o seu histórico. A pasta `trabalho1/jev-ids/` guarda, sem alterações, a cópia do Jev IDS que serviu de base ao Trabalho 1 (`Tucelos/Jev-ids-adversarial`, commit `4a7f2df`).
+
+> **Atribuição.** Este repositório é uma cópia modificada do Jev IDS ([`jev-sec/jev-ids`](https://github.com/jev-sec/jev-ids)) no commit `71e57a7`, projeto publicado sob a licença MIT por Paulo Severo, Silvio Quincozes e Amanda Dias. É deles tudo o que não aparece na tabela abaixo: o laço de stream, o KController, o Selector, os detectores Jev, LLM e clássicos, os dados e os scripts que os preparam, os prompts, os resultados do benchmark em `results/` (exceto `results/adv_*` e `results/comparison/`), a documentação em `docs/` (exceto `docs/dashboard.html`), o `Makefile`, o `CONTEXT.md` e os demais testes. O README original está restaurado, sem alterações, em [README.jev-ids.md](README.jev-ids.md).
+
+| Situação | Arquivos | Papel |
+|---|---|---|
+| Adicionados | `jev_ids/adversarial.py`, `jev_ids/turns.py`, `jev_ids/evaluator.py` | orquestrador (com a retomada de execuções paradas), regra de turno e avaliador de uma rodada |
+| Adicionados | `jev_ids/agents.py`, `jev_ids/agent_runtime.py` | os dois agentes, os vetos às suas respostas, seus modelos e suas memórias |
+| Adicionados | `jev_ids/detectors/gemini_decision.py`, `jev_ids/detectors/systemone.py` | detectores Gemini Decision e Clef (no TokenLab) |
+| Adicionados | `jev_ids/rate_limit.py`, `jev_ids/streamed_chat.py` | espaçador compartilhado das chamadas ao TokenLab e pedidos em stream do agente `qwen` |
+| Adicionados | `scripts/watch_adversarial.py`, `scripts/plotting.py`, `scripts/plot_detector_comparison.py`, `scripts/plot_long_run.py`, `scripts/plot_long_comparison.py` | monitor ao vivo e gráficos das execuções |
+| Adicionados | `tests/adversarial_helpers.py`, `tests/test_adversarial.py`, `tests/test_agents.py`, `tests/test_agent_runtime.py`, `tests/test_evaluator.py`, `tests/test_turns.py`, `tests/test_gemini_decision.py`, `tests/test_systemone.py`, `tests/test_resume.py`, `tests/test_rate_limit.py`, `tests/test_streamed_chat.py` | testes offline do laço e do transporte do TokenLab |
+| Adicionados | `docs/dashboard.html`, `README.jev-ids.md` | reprodução visual do teste roteirizado; README original |
+| Adicionados | `results/adv_*/`, `results/comparison/` | as execuções do laço e seus gráficos (seção 6) |
+| Adicionados | `jev_ids/holdout.py`, `tests/test_holdout.py` | conferência de uma execução num split reservado (seção 5, "Conferir num conjunto reservado") e seus testes offline |
+| Alterado | `jev_ids/cli.py` | subcomandos `adversarial`, `resume` e `holdout`, e saída em UTF-8 |
+| Alterados | `jev_ids/detectors/__init__.py`, `jev_ids/detectors/jev.py`, `jev_ids/detectors/llm.py`, `jev_ids/run.py` | interface `DecisionDetector`, que permite trocar as instruções do detector, e construção do `gemini_decision` e do `systemone` |
+| Alterados | `tests/helpers.py`, `tests/test_cli.py` | dublês do TokenLab para os testes novos e teste da saída em UTF-8 |
+| Alterados | `docs/protocol.md`, `docs/results.md` | links para o README original, agora em `README.jev-ids.md` |
+| Alterados | `pyproject.toml`, `uv.lock`, `prices.json`, `.gitignore`, `README.md` | dependências, preços dos modelos novos, arquivos ignorados e este texto |

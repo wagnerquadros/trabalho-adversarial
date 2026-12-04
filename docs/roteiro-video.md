@@ -6,8 +6,8 @@ Duração prevista: 10 a 12 minutos, 12 slides. Os slides acompanham este roteir
 
 ## Pendências antes de gravar
 
-- [ ] Linha de uso de IA de Tuigg no [`trabalho1/README.md`](../trabalho1/README.md) (issue #46).
-- [ ] Linhas de contribuição de Tuigg e Pietra na seção 10 do README (issue #42).
+- [x] Linha de uso de IA de Tuigg no [`trabalho1/README.md`](../trabalho1/README.md) (issue #46).
+- [x] Linhas de contribuição de Tuigg e Pietra na seção 10 do README (issue #42).
 - [ ] Publicar o vídeo e o PDF dos slides e pôr os dois links no início do README.
 
 ## A divisão
