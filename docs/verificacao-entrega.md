@@ -62,7 +62,7 @@ As previsões das três primeiras rodadas das duas execuções longas também fo
 
 O código do defensor permite `relax` para retornar a `B`, sujeito aos vetos de custo (`_text_in_force_after` e `_refusal`, em [agents.py](../jev_ids/agents.py)). O teste existente de retorno a uma versão com custo menor está em [test_agents.py](../tests/test_agents.py). A ausência de `S/B` nas trajetórias registradas não demonstra impossibilidade desse estado.
 
-As correções da seção 7 e o acréscimo da seção 9 do [relatório](../README.md) delimitam essas conclusões às execuções existentes. Para H1 falta a comparação `N/B` × `S/B`; para H4, `S/B` × `S/R`. O experimento estático previsto no Trabalho 1 permanece como trabalho não realizado.
+As correções da seção 7 e o acréscimo da seção 9 do [relatório](relatorio.html) delimitam essas conclusões às execuções existentes. Para H1 falta a comparação `N/B` × `S/B`; para H4, `S/B` × `S/R`. O experimento estático previsto no Trabalho 1 permanece como trabalho não realizado.
 
 ## 3. Organização e verificações documentais
 
@@ -81,7 +81,7 @@ Os critérios abaixo foram transcritos da imagem da seção 4 do enunciado forne
 
 | Critério                                               | Pontos | Evidência no repositório                                                            | Situação da conferência                                                                                                  |
 | ------------------------------------------------------ | -----: | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Delimitação do escopo e coerência com a proposta       |     15 | Seções 1 e 7 do README; relatório do Trabalho 1                                     | Comparação revisada, incluindo modelos trocados, componentes não implementados e comparações sem medida.                 |
+| Delimitação do escopo e coerência com a proposta       |     15 | Seções 1 e 7 do [relatório](relatorio.html); relatório do Trabalho 1                | Comparação revisada, incluindo modelos trocados, componentes não implementados e comparações sem medida.                 |
 | Implementação e funcionamento dos agentes              |     30 | Seções 2, 3 e 8; `jev_ids/agents.py`, `agent_runtime.py`, `adversarial.py` e testes | Código e contratos inspecionados; resultado da suíte registrado na seção 1.                                              |
 | Demonstração das rodadas adversariais e adaptação      |     35 | Seções 4 e 6; `rounds.jsonl`, `instructions/` e `predictions.jsonl`                 | Evidências versionadas conferidas; vídeo e links finais ainda pendentes.                                                 |
 | Qualidade da demonstração e análise dos resultados     |     15 | Seções 6, 7 e 9; resultados das duas execuções longas                               | Recortes iniciais recalculados; limites de H1/H4 explicitados. Conferência do vídeo pendente.                            |

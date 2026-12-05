@@ -2,7 +2,7 @@
 
 Roteiro da apresentação gravada, com uma parte por integrante ligada ao que a pessoa fez no repositório (issue #40). A avaliação é individual e considera a compreensão demonstrada por cada um, então cada parte é falada por quem construiu aquilo.
 
-Duração prevista: 10 a 12 minutos, 12 slides. Os slides acompanham este roteiro; os números citados aqui saem todos das seções 6 e 7 do [README](../README.md).
+Duração prevista: 10 a 12 minutos, 12 slides. Os slides acompanham este roteiro; os números citados aqui saem todos das seções 6 e 7 do [relatório](relatorio.html).
 
 ## Pendências antes de gravar
 

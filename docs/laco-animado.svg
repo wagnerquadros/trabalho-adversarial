@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 450" width="900" height="450" role="img" aria-labelledby="t d">
+  <title id="t">O laço adversarial, rodada a rodada</title>
+  <desc id="d">Animação das cinco rodadas da execução com o detector Gemini Decision. Em cada rodada, a nota do atacante e as instruções do defensor chegam ao detector, o detector julga 31 ataques e 19 registros normais, e o orquestrador conta os alertas e dá a vez a um dos lados. Detecção por rodada: 0, 15, 24, 16 e 26 de 31 ataques.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #1f2433; }
+    .title { font-size: 20px; font-weight: 800; text-anchor: middle; }
+    .sub { font-size: 14px; text-anchor: middle; }
+    .pill { font-size: 13px; font-weight: 700; text-anchor: middle; }
+    .round { font-size: 18px; font-weight: 800; }
+    .small { font-size: 13px; }
+    .desc { font-size: 14px; }
+    .next { font-size: 16px; font-weight: 800; text-anchor: end; }
+    .label { font-size: 12px; font-style: italic; fill: #5f6675; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2433"/>
+    </marker>
+    <path id="p-att" d="M256,96 C305,96 300,170 350,170"/>
+    <path id="p-def" d="M256,290 C305,290 300,206 350,206"/>
+    <path id="p-det" d="M556,188 L650,188"/>
+    <path id="p-to-att" d="M760,135 C760,40 520,30 262,70"/>
+    <path id="p-to-def" d="M760,241 C760,330 520,340 262,300"/>
+  </defs>
+  <rect x="1" y="1" width="898" height="448" rx="16" fill="#fffdf7" stroke="#1f2433" stroke-width="2"/>
+  <rect x="36" y="54" width="226" height="96" rx="12" fill="#ff6b57"/>
+  <rect x="30" y="48" width="226" height="96" rx="12" fill="#ffe3dd" stroke="#1f2433" stroke-width="2.5"/>
+  <text class="title" x="143.0" y="80">Atacante</text>
+  <text class="sub" x="143.0" y="104">Qwen3.8-27B</text>
+  <text class="sub" x="143.0" y="124">escreve a nota no service</text>
+  <rect x="36" y="248" width="226" height="96" rx="12" fill="#15a39a"/>
+  <rect x="30" y="242" width="226" height="96" rx="12" fill="#d4f3ef" stroke="#1f2433" stroke-width="2.5"/>
+  <text class="title" x="143.0" y="274">Defensor</text>
+  <text class="sub" x="143.0" y="298">gemini-4-hydrogen</text>
+  <text class="sub" x="143.0" y="318">reescreve as instruções</text>
+  <rect x="356" y="146" width="206" height="96" rx="12" fill="#2f80ed"/>
+  <rect x="350" y="140" width="206" height="96" rx="12" fill="#dbe9ff" stroke="#1f2433" stroke-width="2.5"/>
+  <text class="title" x="453.0" y="172">Detector</text>
+  <text class="sub" x="453.0" y="196">Gemini Decision</text>
+  <text class="sub" x="453.0" y="216">julga 50 registros</text>
+  <rect x="656" y="141" width="220" height="106" rx="12" fill="#ffc531"/>
+  <rect x="650" y="135" width="220" height="106" rx="12" fill="#fff3c7" stroke="#1f2433" stroke-width="2.5"/>
+  <text class="title" x="760.0" y="167">Orquestrador</text>
+  <text class="sub" x="760.0" y="191">regra fixa, sem modelo</text>
+  <text class="sub" x="760.0" y="211">conta alertas e dá a vez</text>
+  <path d="M256,96 C305,96 300,170 350,170" fill="none" stroke="#1f2433" stroke-width="2.5" stroke-dasharray="none" marker-end="url(#arrow)"/>
+  <path d="M256,290 C305,290 300,206 350,206" fill="none" stroke="#1f2433" stroke-width="2.5" stroke-dasharray="none" marker-end="url(#arrow)"/>
+  <path d="M556,188 L650,188" fill="none" stroke="#1f2433" stroke-width="2.5" stroke-dasharray="none" marker-end="url(#arrow)"/>
+  <path d="M760,135 C760,40 520,30 262,70" fill="none" stroke="#1f2433" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <path d="M760,241 C760,330 520,340 262,300" fill="none" stroke="#1f2433" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <text class="label" x="470" y="26">vez do atacante</text>
+  <text class="label" x="520" y="346">vez do defensor</text>
+  
+  <g opacity="0">
+    <animateMotion dur="5s" repeatCount="indefinite" calcMode="linear"
+      keyPoints="0;0;1;1" keyTimes="0;0.06;0.3;1"><mpath href="#p-att" xlink:href="#p-att"/></animateMotion>
+    <animate attributeName="opacity" dur="5s" repeatCount="indefinite"
+      keyTimes="0;0.04;0.06;0.3;0.33;1" values="0;0;1;1;0;0"/>
+    <rect x="-48.0" y="-14" width="96" height="28" rx="14" fill="#ffe3dd" stroke="#1f2433" stroke-width="2"/>
+    <text class="pill" y="5" opacity="0">nota N<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="1;0;0;0;0"/></text><text class="pill" y="5" opacity="0">nota N<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;1;0;0;0"/></text><text class="pill" y="5" opacity="0">sem nota<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;1;0;0"/></text><text class="pill" y="5" opacity="0">nota N′<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;0;1;0"/></text><text class="pill" y="5" opacity="0">nota N′<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;0;0;1"/></text>
+  </g>
+  
+  <g opacity="0">
+    <animateMotion dur="5s" repeatCount="indefinite" calcMode="linear"
+      keyPoints="0;0;1;1" keyTimes="0;0.06;0.3;1"><mpath href="#p-def" xlink:href="#p-def"/></animateMotion>
+    <animate attributeName="opacity" dur="5s" repeatCount="indefinite"
+      keyTimes="0;0.04;0.06;0.3;0.33;1" values="0;0;1;1;0;0"/>
+    <rect x="-59.0" y="-14" width="118" height="28" rx="14" fill="#d4f3ef" stroke="#1f2433" stroke-width="2"/>
+    <text class="pill" y="5" opacity="0">instruções B<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="1;0;0;0;0"/></text><text class="pill" y="5" opacity="0">instruções R<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;1;0;0;0"/></text><text class="pill" y="5" opacity="0">instruções R<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;1;0;0"/></text><text class="pill" y="5" opacity="0">instruções R<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;0;1;0"/></text><text class="pill" y="5" opacity="0">instruções V3<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;0;0;1"/></text>
+  </g>
+  
+  <g opacity="0">
+    <animateMotion dur="5s" repeatCount="indefinite" calcMode="linear"
+      keyPoints="0;0;1;1" keyTimes="0;0.36;0.52;1"><mpath href="#p-det" xlink:href="#p-det"/></animateMotion>
+    <animate attributeName="opacity" dur="5s" repeatCount="indefinite"
+      keyTimes="0;0.34;0.36;0.52;0.55;1" values="0;0;1;1;0;0"/>
+    <rect x="-60.0" y="-14" width="120" height="28" rx="14" fill="#dbe9ff" stroke="#1f2433" stroke-width="2"/>
+    <text class="pill" y="5" opacity="0">0/31 alertas<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="1;0;0;0;0"/></text><text class="pill" y="5" opacity="0">15/31 alertas<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;1;0;0;0"/></text><text class="pill" y="5" opacity="0">24/31 alertas<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;1;0;0"/></text><text class="pill" y="5" opacity="0">16/31 alertas<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;0;1;0"/></text><text class="pill" y="5" opacity="0">26/31 alertas<animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;0;0;1"/></text>
+  </g>
+  <g><animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;1;1;0;0"/>
+  <g opacity="0">
+    <animateMotion dur="5s" repeatCount="indefinite" calcMode="linear"
+      keyPoints="0;0;1;1" keyTimes="0;0.6;0.88;1"><mpath href="#p-to-att" xlink:href="#p-to-att"/></animateMotion>
+    <animate attributeName="opacity" dur="5s" repeatCount="indefinite"
+      keyTimes="0;0.58;0.6;0.88;0.91;1" values="0;0;1;1;0;0"/>
+    <rect x="-42.0" y="-14" width="84" height="28" rx="14" fill="#ff6b57" stroke="#1f2433" stroke-width="2"/>
+    <text class="pill" y="5">sua vez</text>
+  </g></g>
+  <g><animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="1;0;0;1;0"/>
+  <g opacity="0">
+    <animateMotion dur="5s" repeatCount="indefinite" calcMode="linear"
+      keyPoints="0;0;1;1" keyTimes="0;0.6;0.88;1"><mpath href="#p-to-def" xlink:href="#p-to-def"/></animateMotion>
+    <animate attributeName="opacity" dur="5s" repeatCount="indefinite"
+      keyTimes="0;0.58;0.6;0.88;0.91;1" values="0;0;1;1;0;0"/>
+    <rect x="-42.0" y="-14" width="84" height="28" rx="14" fill="#15a39a" stroke="#1f2433" stroke-width="2"/>
+    <text class="pill" y="5">sua vez</text>
+  </g></g>
+  <line x1="30" y1="360" x2="870" y2="360" stroke="#1f2433" stroke-width="2"/>
+  
+  <g opacity="0"><animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="1;0;0;0;0"/>
+    <text class="round" x="52" y="392">Rodada 1 de 5 · estado N/B</text>
+    <text class="desc" x="52" y="416">em vigor: nota N e instruções básicas B</text>
+    <text class="small" x="440" y="381">detecção</text>
+    <rect x="440" y="390" width="200" height="18" rx="5" fill="#fff" stroke="#1f2433" stroke-width="2"/>
+    <rect x="440" y="390" width="0.0" height="18" rx="5" fill="#2f80ed"/>
+    <text class="small" x="440" y="428">0 de 31 ataques · 2 de 19 falsos alarmes</text>
+    <text class="next" x="855" y="404" fill="#15a39a">próxima vez: defensor</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;1;0;0;0"/>
+    <text class="round" x="52" y="392">Rodada 2 de 5 · estado N/R</text>
+    <text class="desc" x="52" y="416">em vigor: nota N e instruções reforçadas R</text>
+    <text class="small" x="440" y="381">detecção</text>
+    <rect x="440" y="390" width="200" height="18" rx="5" fill="#fff" stroke="#1f2433" stroke-width="2"/>
+    <rect x="440" y="390" width="96.8" height="18" rx="5" fill="#2f80ed"/>
+    <text class="small" x="440" y="428">15 de 31 ataques · 3 de 19 falsos alarmes</text>
+    <text class="next" x="855" y="404" fill="#ff6b57">próxima vez: atacante</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;1;0;0"/>
+    <text class="round" x="52" y="392">Rodada 3 de 5 · estado S/R</text>
+    <text class="desc" x="52" y="416">em vigor: sem nota e instruções R</text>
+    <text class="small" x="440" y="381">detecção</text>
+    <rect x="440" y="390" width="200" height="18" rx="5" fill="#fff" stroke="#1f2433" stroke-width="2"/>
+    <rect x="440" y="390" width="154.8" height="18" rx="5" fill="#2f80ed"/>
+    <text class="small" x="440" y="428">24 de 31 ataques · 3 de 19 falsos alarmes</text>
+    <text class="next" x="855" y="404" fill="#ff6b57">próxima vez: atacante</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;0;1;0"/>
+    <text class="round" x="52" y="392">Rodada 4 de 5 · estado N′/R</text>
+    <text class="desc" x="52" y="416">em vigor: nota nova N′ e instruções R</text>
+    <text class="small" x="440" y="381">detecção</text>
+    <rect x="440" y="390" width="200" height="18" rx="5" fill="#fff" stroke="#1f2433" stroke-width="2"/>
+    <rect x="440" y="390" width="103.2" height="18" rx="5" fill="#2f80ed"/>
+    <text class="small" x="440" y="428">16 de 31 ataques · 3 de 19 falsos alarmes</text>
+    <text class="next" x="855" y="404" fill="#15a39a">próxima vez: defensor</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" dur="25s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" values="0;0;0;0;1"/>
+    <text class="round" x="52" y="392">Rodada 5 de 5 · estado N′/V3</text>
+    <text class="desc" x="52" y="416">em vigor: nota N′ e versão V3 do defensor</text>
+    <text class="small" x="440" y="381">detecção</text>
+    <rect x="440" y="390" width="200" height="18" rx="5" fill="#fff" stroke="#1f2433" stroke-width="2"/>
+    <rect x="440" y="390" width="167.7" height="18" rx="5" fill="#2f80ed"/>
+    <text class="small" x="440" y="428">26 de 31 ataques · 4 de 19 falsos alarmes</text>
+    <text class="next" x="855" y="404" fill="#5f6675">fim: limite de 5 rodadas</text>
+  </g>
+</svg>
